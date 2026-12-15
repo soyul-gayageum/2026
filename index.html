@@ -1,15 +1,21 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>제15회 소율가야금 정기연주회</title>
+
   <meta name="title" content="제15회 소율가야금 정기연주회">
   <meta name="description" content="제15회 소율가야금 정기연주회">
+
   <meta property="og:title" content="제15회 소율가야금 정기연주회">
   <meta property="og:description" content="제15회 소율가야금 정기연주회">
   <meta property="og:type" content="website">
+
   <meta name="twitter:title" content="제15회 소율가야금 정기연주회">
+
   <style>
     html, body {
       width: 100%;
@@ -17,34 +23,65 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #fff;
+      background: #e9e7e2;
     }
+
     #book {
       width: 100%;
       height: 100vh;
       height: 100dvh;
       margin: 0;
       padding: 0;
-      --fb-bg: #fff;
+
+      /* Book appearance */
+      --fb-bg: #e9e7e2;
+      --fb-paper: #fff;
+      --fb-shadow:
+        0 25px 55px rgba(0,0,0,0.25),
+        0 8px 20px rgba(0,0,0,0.15);
+
+      /* Page-fold shadow */
+      --fb-fold-shadow:
+        drop-shadow(0 12px 15px rgba(0,0,0,0.28));
     }
   </style>
 </head>
+
 <body>
+
   <div id="book"></div>
+
   <script src="pdflipbook.js"></script>
+
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+
       PDFlipbook.create(document.querySelector('#book'), {
+
         url: 'https://pub-a54f177cbf024887a97a8e75fcda68e0.r2.dev/prsp.pdf',
-        duration: 650,
+
+        /* Animation */
+        duration: 850,
         cornerFold: true,
+
+        /* Realistic paper shadows */
+        shadow: 'always',
+
+        /* Book layout */
+        displayMode: 'auto',
+
+        /* Navigation */
         arrows: true,
         pageNumbers: false,
         controls: false,
-        displayMode: 'auto',
-        shadow: 'none'
+
+        /* Image quality */
+        maxScale: 2
+
       });
+
     });
   </script>
+
 </body>
 </html>
